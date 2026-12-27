@@ -61,3 +61,14 @@ A task is complete only when:
 - no secrets or unrelated files are included;
 - docs/status are updated;
 - the final report lists files changed, tests run, known gaps, and next steps.
+
+## Multi-application architecture (agreed)
+- The product has one unified Next.js frontend and two independently deployed backends.
+- Spring Boot owns identity initially, the canonical subject/topic catalogue, question bank, formal tests, attempts, scoring and assessment analytics.
+- FastAPI owns current affairs, concept revision and learning progress.
+- Scored quizzes/tests belong to Spring Boot; do not create a competing scored assessment engine in FastAPI.
+- Each backend owns its database/schema and migrations. Never directly read or write the other backend's tables.
+- Cross-application communication uses versioned REST contracts for MVP. Do not add Kafka or a message broker without an approved requirement.
+- FastAPI validates signed access tokens from the agreed identity authority. Never trust a user ID supplied by the client.
+- Frontend uses separate typed API clients for Spring Boot and FastAPI; do not spread raw backend calls across UI components.
+- Keep backend modules and application boundaries explicit so future extraction is feasible. Future extraction still requires deliberate data ownership and contract work.

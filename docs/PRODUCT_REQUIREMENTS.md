@@ -135,3 +135,13 @@ Resolve before implementing the affected feature:
 - Exact CSAT scoring and qualifying-score display.
 - Whether user registration is open or admin-invited.
 - Which source documents are legally cleared for ingestion and display.
+
+## Agreed two-backend ownership
+The user experience is unified in one Next.js frontend, but backend deployments are separate.
+
+- **Spring Boot:** identity initially, canonical subject/topic catalogue, question bank/PYQs, formal scored quizzes and tests, attempts, scoring, assessment results and assessment analytics.
+- **FastAPI:** current affairs, concept revision content, learning sessions and revision progress.
+
+FastAPI should not implement a second formal scored quiz engine. Scored quizzes launched from the learning area use Spring Boot assessment APIs. Learning progress remains owned by FastAPI; assessment performance remains owned by Spring Boot. The frontend may combine these views without merging their databases.
+
+Each backend must be independently deployable and must expose a domain-specific unavailable state if the other backend is down. Cross-application data access is through versioned APIs, not direct database access.

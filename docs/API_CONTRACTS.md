@@ -115,3 +115,21 @@ RAG response should include answer text and a list of source citations with stab
 - Avoid returning internal stack traces.
 - Ensure list/search endpoints are paginated.
 - Do not trust client-provided score, correctness, marks, role, or user ID.
+
+## Agreed API ownership and integration
+
+| API client | Backend | Responsibility |
+|---|---|---|
+| `assessmentApi` | Spring Boot | Identity, subjects/topics, questions, tests, attempts, scoring, assessment analytics |
+| `learningApi` | FastAPI | Current affairs, concept revision, learning sessions and revision progress |
+
+FastAPI route proposals (align with the existing FastAPI project before implementation):
+- `GET /api/v1/current-affairs`
+- `GET /api/v1/current-affairs/{itemId}`
+- `GET /api/v1/revision/topics`
+- `GET /api/v1/revision/topics/{topicId}`
+- `GET /api/v1/revision/progress`
+- `POST /api/v1/revision/sessions`
+- `PATCH /api/v1/revision/sessions/{sessionId}`
+
+Scored quiz/test flows must use Spring Boot's test and attempt endpoints. FastAPI may store Spring subject/topic UUIDs as external references. It must not directly access Spring tables. Spring Boot is the initial identity authority; FastAPI validates signed tokens and their issuer, audience, signature and expiry. Final token/JWKS and browser-cookie details remain open.

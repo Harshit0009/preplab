@@ -156,3 +156,47 @@ Do not add Kubernetes. Confirm that the chosen managed PostgreSQL provider suppo
 - Timeouts and bounded retries for external AI calls.
 - Usage/cost tracking for AI requests.
 - Database backup and restore plan before real users depend on the service.
+
+## Agreed topology update (2026-12-27)
+
+The product will have **one unified user experience and independently deployed backends**. This supersedes any interpretation that the entire product must run as one backend process.
+
+```text
+                    Unified Next.js frontend
+                       /             \
+                      /               \
+          Spring Boot API             FastAPI
+          modular monolith            learning app
+          - identity (initial)        - current affairs
+          - subjects/topics           - concept revision
+          - questions/PYQs             - learning progress
+          - tests/attempts/scoring    - revision workflows
+          - assessment analytics
+                  |                         |
+          Spring-owned database      FastAPI-owned database
+```
+
+### Domain ownership
+| Capability | Owner |
+|---|---|
+| Identity/authentication authority initially | Spring Boot identity module |
+| Canonical subjects and topics | Spring Boot content module |
+| Question bank and PYQs | Spring Boot question module |
+| Formal scored quizzes/tests | Spring Boot assessment module |
+| Attempts, answer persistence and scoring | Spring Boot assessment module |
+| Assessment analytics | Spring Boot analytics module |
+| Current affairs | FastAPI |
+| Concept revision content | FastAPI |
+| Learning sessions and revision progress | FastAPI |
+
+A learning activity that requires formal scoring should call the Spring Boot assessment APIs. FastAPI must not grow a competing scored-test engine. FastAPI may keep references to Spring-owned subject/topic UUIDs, but must not mutate the canonical catalogue.
+
+### Integration
+For MVP, use HTTPS REST APIs with explicit `/api/v1` contracts. The frontend has separate typed clients for each backend. FastAPI validates signed access tokens issued by the identity authority, including signature, issuer, audience and expiry; it derives user identity from validated claims. Exact token/JWKS, rotation, cookie and CSRF rules remain to be finalised.
+
+Each backend owns its data and migrations. Prefer separate databases; at minimum use separately owned schemas and credentials without cross-write access. Do not share ORM entities or directly query the other application's tables. Avoid distributed transactions. Use timeouts and bounded retries, and do not blindly retry non-idempotent writes.
+
+No message broker is required for MVP. If a later asynchronous workflow is justified, define an event contract and reliability strategy (potentially an outbox) before introducing infrastructure.
+
+### Future microservice extraction
+The Spring Boot modular monolith can be decomposed later if module boundaries remain explicit: no cross-module repository access, clear table ownership, stable service interfaces, module tests and versioned contracts. Extraction is not automatic; it requires data migration, network contracts, failure handling and consistency design. This approach reduces migration cost without paying distributed-system complexity now.

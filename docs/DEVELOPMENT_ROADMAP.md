@@ -61,3 +61,6 @@ For each feature:
 7. Review `git diff`; commit a coherent checkpoint.
 
 Do not ask Codex to implement the whole roadmap in one prompt.
+
+## Two-backend integration work
+The unified frontend must use separate typed API clients for Spring Boot and FastAPI. Build and deploy both backends independently. Before connecting them, finalise the access-token validation contract and subject/topic reference strategy. For MVP use REST; defer brokers and asynchronous event infrastructure. Inspect the existing FastAPI repository before estimating integration effort or rewriting its structure.

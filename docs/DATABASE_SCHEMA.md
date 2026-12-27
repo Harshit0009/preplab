@@ -177,3 +177,10 @@ Define retention and deletion rules for conversations and source files before pr
 - A submitted result is based on the snapshot, not the current question bank.
 - Do not expose `answer_key`, `is_correct`, or pre-submit explanation through student endpoints.
 - Published tests must not silently change after attempts have started.
+
+## Agreed database ownership boundary
+This schema describes the **Spring Boot-owned database**. The FastAPI project must document and migrate its learning schema independently.
+
+Spring Boot owns users/identity initially, subjects, topics, sources used by assessment content, questions, options, tests, attempts, immutable attempt snapshots, answers and assessment analytics. FastAPI owns current-affairs items, concept revision content, learning sessions and revision progress in its own database/schema.
+
+Do not let FastAPI directly query or update Spring-owned tables. Store stable Spring subject/topic UUID references in FastAPI where needed. Prefer separate databases; at minimum use separately owned schemas and credentials with no cross-write privileges. Do not duplicate Spring users/questions/tests/attempts as writable copies. Cross-domain data is obtained through versioned APIs or a deliberately maintained read-only projection.

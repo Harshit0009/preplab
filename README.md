@@ -50,3 +50,10 @@ Documentation baseline only. Application code and deployment configuration have 
 - Attempts preserve immutable question snapshots.
 - AI-generated questions require human verification.
 - RAG answers should cite the source material used.
+
+## Agreed application topology
+The product presents one unified user experience through Next.js while using two independently deployed backends:
+- **Spring Boot modular monolith:** identity initially, subjects/topics, question bank, formal quizzes/tests, attempts, scoring and assessment analytics.
+- **FastAPI learning application:** current affairs, concept revision and learning progress.
+
+The applications communicate through versioned APIs. They do not share writable database tables. Scored quizzes use Spring Boot's assessment engine rather than a second quiz implementation in FastAPI. See `docs/SYSTEM_ARCHITECTURE.md` and `docs/decisions/005-unified-experience-independent-backends.md`.

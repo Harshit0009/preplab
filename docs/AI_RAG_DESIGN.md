@@ -86,3 +86,6 @@ Human review remains necessary for high-stakes exam content.
 
 ## 8. Rights and source governance
 A document being accessible online does not automatically grant permission to ingest, store, quote, or redistribute it. Track source ownership, licence/permission, allowed uses, and attribution requirements. Prefer material with clear reuse rights, original notes, and properly licensed sources. Do not scrape or republish proprietary coaching content without permission.
+
+## AI ownership across applications
+AI follows domain boundaries. Spring Boot owns assessment-related explanations, submitted-test analysis and admin question-draft generation. FastAPI may own current-affairs and concept-revision assistance and learning-domain retrieval. Each application owns its ingestion/index data initially; neither directly queries the other's vector tables. Do not introduce a separate shared AI service solely for code reuse in the MVP. If shared AI governance or scale later warrants one, define a service contract and data-access policy first.

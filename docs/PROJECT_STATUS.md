@@ -52,3 +52,18 @@
 
 ## Current next task
 Verify local tooling and create the minimal frontend/backend skeleton plus local PostgreSQL/pgvector development environment. Do not implement feature modules until the skeleton starts successfully.
+
+## Agreed architecture update (2026-12-27)
+- [x] Unified user experience through one Next.js frontend.
+- [x] Independent backend deployments.
+- [x] Spring Boot modular monolith owns identity initially, canonical catalogue, questions, formal assessments, scoring and assessment analytics.
+- [x] FastAPI owns current affairs, concept revision and learning progress.
+- [x] Versioned REST APIs for MVP; no broker required.
+- [x] No direct cross-database access; each backend owns its data and migrations.
+- [ ] Inspect existing FastAPI project and map its actual routes/models/auth/database.
+- [ ] Finalise token issuer/audience/JWKS and browser cookie/CSRF details.
+- [ ] Decide monorepo versus separate repositories.
+- [ ] Define catalogue projection/synchronisation approach.
+- [ ] Confirm database topology and migration tooling for FastAPI.
+
+**Next task:** inspect the existing FastAPI project before making changes. Do not assume its current structure or capabilities from this high-level plan.
